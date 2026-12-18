@@ -1,0 +1,38 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>WEB-ON · Innovación y Virales · Lima</title>
+<meta name="description" content="Pocos productos, bien explicados: para qué sirve cada uno, para quién y qué revisar antes de comprar. Pedidos por WhatsApp en Lima, Perú.">
+<meta property="og:title" content="WEB-ON · Innovación y Virales">
+<meta property="og:description" content="Fichas honestas: qué hace, qué no hace y qué revisar antes de pedir.">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0B100C">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="mundos.css">
+<header><a class="word" href="#">WEB-ON<span>.</span></a>
+<nav><button onclick="mode(2)">Mundos</button><button onclick="mode(0)">Innovación</button><button onclick="mode(1)">Virales</button></nav>
+<div class="tools"><button aria-label="Buscar" onclick="searchPanel()"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg></button>
+<button aria-label="Guardados" onclick="saved()"><svg viewBox="0 0 24 24"><path d="M5 3H19V21L12 16L5 21Z"/></svg></button>
+<button aria-label="Bolsa" onclick="bag()"><svg viewBox="0 0 24 24"><path d="M4 7H20L21 21H3Z M8 9V6a4 4 0 0 1 8 0V9"/></svg><span id="count"></span></button><button class="enter" onclick="enter()">Entrar</button></div></header>
+<main>
+<section class="cover">
+ <div class="welcome"><h1>Cada producto<br>tiene su <em>mundo.</em></h1>
+ <button onclick="mode(2)">Explorar mundos</button>
+ <div><button onclick="mode(0)">Innovación</button><button onclick="mode(1)">Virales</button></div></div>
+ <div class="rail"><button onclick="mode(2)">01 / Mundos</button>·<button onclick="mode(0)">02 / Innovación</button>·<button onclick="mode(1)">03 / Virales</button><button onclick="mode(2)">Scroll ▽</button></div>
+</section>
+<div id="trail"><section id="stage">
+<div id="orbit"></div><div class="copy"><small id="label"></small><h1 id="headline"></h1>
+<p id="intro"></p><div class="actions"><button class="primary" id="buy" onclick="change(current,1)"></button><button class="more" onclick="detail(current)">Explorar piezas</button></div></div>
+<div class="controls"><button aria-label="Anterior" onclick="step(-1)">‹</button><span id="position"></span><button aria-label="Siguiente" onclick="step(1)">›</button></div>
+<div id="thumbs"></div><button id="pause" onclick="togglePlay()"></button><div id="path"><span id="walker"></span></div><a class="skip" href="#collection">Ver catálogo</a></section></div>
+<a class="offer" href="#packs">Oferta de ejemplo: 10% al combinar dos productos distintos · Ver combos</a><section id="packs"><div class="heading"><h2>Combos <i>con ahorro</i></h2><small>Oferta de ejemplo</small></div><div id="duos"></div></section><section id="collection"><div class="heading"><h2 id="title"></h2><button class="outline" onclick="guide()">¿Cuál me sirve?</button></div><div id="filters"></div><div id="cards"></div></section></main>
+<section id="confianza"><div class="heading"><h2>Cómo funciona <i>tu pedido</i></h2></div>
+<ol><li><b>Eliges</b> y armas tu bolsa. Sin pagar nada en la página.</li><li><b>Nos escribes por WhatsApp</b> con tu pedido y distrito.</li><li><b>Confirmamos</b> disponibilidad, plazo y costo de envío antes de que pagues.</li><li><b>Pagas y te lo enviamos</b>. Los medios de pago se confirman por WhatsApp.</li></ol>
+<p>Fotos referenciales. Las condiciones de cambios y devoluciones se publican antes de la primera venta.</p></section>
+<footer><a href="#" onclick="policy('Cambios y devoluciones');return false">Cambios y devoluciones</a> · <a href="#" onclick="policy('Privacidad');return false">Privacidad</a> · <a href="#" onclick="policy('Términos y condiciones');return false">Términos</a> · <a href="#" onclick="policy('Libro de Reclamaciones');return false">Libro de Reclamaciones</a> · <a href="#" onclick="policy('Contacto');return false">Contacto</a><br>WEB-ON · Lima, Perú &nbsp; / &nbsp; Demo de tienda: imágenes conceptuales, precios de ejemplo y datos por confirmar. No cobra en línea.</footer>
+<a id="wa" class="wa" hidden target="_blank" rel="noopener">Consultar por WhatsApp</a>
+<dialog><button class="close" aria-label="Cerrar" onclick="modal.close()">×</button><article></article></dialog>
+<script src="catalog.js"></script><script src="politicas.js"></script><script src="layers.js"></script><script src="app.js"></script></html>
