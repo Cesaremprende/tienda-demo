@@ -25,7 +25,7 @@ const POLITICAS = {
     ['Para qué los usamos', 'Solo para confirmar tu pedido, coordinar el envío y atender cambios o reclamos. ⟦COMPLETAR: si vas a escribirles para ofrecer otros productos, debe ser con su permiso aparte⟧'],
     ['Quién los recibe', 'La persona que atiende la tienda y, si hace falta para entregarte el pedido, el servicio de reparto. Los mensajes viajan por WhatsApp, que tiene sus propias condiciones.'],
     ['En tu dispositivo', 'La bolsa y tus productos guardados se almacenan en tu navegador para que no se pierdan. Puedes borrarlos limpiando los datos del sitio.'],
-    ['Cookies y rastreo', 'Hoy esta página no usa cookies de publicidad ni de analítica. Carga las tipografías desde Google Fonts. ⟦COMPLETAR: actualizar este párrafo si agregas analítica o un píxel de anuncios⟧'],
+    ['Cookies y rastreo', 'Hoy esta página no usa cookies de publicidad ni de analítica, y sus tipografías se cargan desde el mismo sitio, sin contactar a terceros. ⟦COMPLETAR: actualizar este párrafo si agregas analítica o un píxel de anuncios⟧'],
     ['Cuánto tiempo los guardamos', '⟦COMPLETAR: plazo y motivo; confírmalo con tu contador por las obligaciones tributarias⟧'],
     ['Tus derechos', 'Puedes pedir ver, corregir o borrar tus datos escribiendo a ' + f(EMPRESA.correo, 'correo de contacto') + '.'],
     ['Registro de datos personales', '⟦COMPLETAR: consulta con un abogado si tu tienda debe inscribir su banco de datos⟧'],

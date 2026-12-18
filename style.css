@@ -80,7 +80,7 @@ header{height:74px}
 .copy{width:43%;top:43%}
 h1{font-size:clamp(54px,6vw,110px);text-wrap:balance}
 h1 i{display:block}
-.light i{color:#cf4d05}
+.light i{color:#c04600}
 .more{border-bottom:1px solid;font-size:14px;font-weight:700;padding:5px 0}
 #thumbs{display:flex;gap:9px;position:absolute;bottom:26px;left:calc(5vw + 204px)}
 #thumbs button{border:2px solid transparent;border-radius:12px;padding:2px}
@@ -214,7 +214,7 @@ dialog.studio{width:min(890px,100vw)}
  #photo:after{background:linear-gradient(var(--sky),transparent 19%,transparent 58%,#10110e 81%)}
 }
 
-#confianza{max-width:880px;margin:60px auto;padding:0 20px}#confianza ol{display:grid;gap:12px;padding-left:20px;font-size:16px;line-height:1.5}#confianza p{opacity:.75;font-size:14px}
+#confianza{max-width:880px;margin:60px auto;padding:0 20px}#confianza ol{display:grid;gap:12px;padding-left:20px;font-size:16px;line-height:1.5}#confianza p{opacity:.9;font-size:14px}
 details{border-top:1px solid #8a8c8f55;padding:10px 0}summary{cursor:pointer;font-weight:700}details p{margin:8px 0 0;opacity:.85}
 .wa{position:fixed;right:16px;bottom:16px;z-index:20;background:#25d366;color:#000;font-weight:800;padding:14px 18px;border-radius:99px;text-decoration:none;box-shadow:0 6px 18px #0005}.wa[hidden]{display:none}
 
@@ -228,3 +228,5 @@ button,a,summary{cursor:pointer}
 mark{background:#ffd54a;color:#111;padding:0 4px;border-radius:4px}
 
 .consent{display:flex;gap:10px;align-items:flex-start;margin:14px 0;font-size:14px;line-height:1.4}.consent input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--accent)}.consent a{text-decoration:underline}
+
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}

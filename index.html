@@ -1,5 +1,7 @@
 <!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>WEB-ON · Innovación y Virales · Lima</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <meta name="description" content="Pocos productos, bien explicados: para qué sirve cada uno, para quién y qué revisar antes de comprar. Pedidos por WhatsApp en Lima, Perú.">
 <meta property="og:title" content="WEB-ON · Innovación y Virales">
 <meta property="og:description" content="Fichas honestas: qué hace, qué no hace y qué revisar antes de pedir.">
@@ -7,15 +9,16 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0B100C">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
+<link rel="preload" href="fonts/plusjakartasans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="mundos.webp" as="image" fetchpriority="high">
+<link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="mundos.css">
 <header><a class="word" href="#">WEB-ON<span>.</span></a>
 <nav><button onclick="mode(2)">Mundos</button><button onclick="mode(0)">Innovación</button><button onclick="mode(1)">Virales</button></nav>
 <div class="tools"><button aria-label="Buscar" onclick="searchPanel()"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg></button>
 <button aria-label="Guardados" onclick="saved()"><svg viewBox="0 0 24 24"><path d="M5 3H19V21L12 16L5 21Z"/></svg></button>
-<button aria-label="Bolsa" onclick="bag()"><svg viewBox="0 0 24 24"><path d="M4 7H20L21 21H3Z M8 9V6a4 4 0 0 1 8 0V9"/></svg><span id="count"></span></button><button class="enter" onclick="enter()">Entrar</button></div></header>
+<button id="bagbtn" onclick="bag()"><span class="sr">Bolsa</span><svg viewBox="0 0 24 24"><path d="M4 7H20L21 21H3Z M8 9V6a4 4 0 0 1 8 0V9"/></svg><span id="count"></span></button><button class="enter" onclick="enter()">Entrar</button></div></header>
 <main>
 <section class="cover">
  <div class="welcome"><h1>Cada producto<br>tiene su <em>mundo.</em></h1>
@@ -35,4 +38,4 @@
 <footer><a href="#" onclick="policy('Cambios y devoluciones');return false">Cambios y devoluciones</a> · <a href="#" onclick="policy('Privacidad');return false">Privacidad</a> · <a href="#" onclick="policy('Términos y condiciones');return false">Términos</a> · <a href="#" onclick="policy('Libro de Reclamaciones');return false">Libro de Reclamaciones</a> · <a href="#" onclick="policy('Contacto');return false">Contacto</a><br>WEB-ON · Lima, Perú &nbsp; / &nbsp; Demo de tienda: imágenes conceptuales, precios de ejemplo y datos por confirmar. No cobra en línea.</footer>
 <a id="wa" class="wa" hidden target="_blank" rel="noopener">Consultar por WhatsApp</a>
 <dialog><button class="close" aria-label="Cerrar" onclick="modal.close()">×</button><article></article></dialog>
-<script src="catalog.js"></script><script src="politicas.js"></script><script src="layers.js"></script><script src="app.js"></script></html>
+<script defer src="catalog.js"></script><script defer src="politicas.js"></script><script defer src="layers.js"></script><script defer src="app.js"></script></html>

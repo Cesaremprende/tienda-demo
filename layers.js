@@ -28,7 +28,7 @@ const layers=[
 function exploded(i){
  return `<section class="explorer"><div class="model" id="model" style="--sheet:url(layers${i}.webp)">
  ${layers[i].map(([name],j)=>`<button aria-label="${name}" class="slice" style="--row:${j}" onclick="inspectPart(${i},${j})"><span>${j+1}</span></button>`).join('')}
- <img class="whole" alt="${products[i].name}" src="${art(i)}" decoding="async"></div>
+ <img class="whole" alt="${products[i].name}" src="${art(i)}" ${dims(i)} decoding="async"></div>
  <div class="partText"><button class="outline" id="assemble" onclick="assemble()">Ver armado</button>
  <div class="tabs">${layers[i].map(([name],j)=>`<button onclick="inspectPart(${i},${j})">${j+1}. ${name}</button>`).join('')}</div>
  <div id="partInfo" aria-live="polite"></div><p class="note">Despiece conceptual: las piezas y materiales reales están por confirmar con el proveedor.</p></div></section>`

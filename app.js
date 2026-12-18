@@ -20,7 +20,8 @@ function loadState(){
 }
 let state=loadState()
 function sync(){
- $('count').textContent=state.qty.reduce((a,b)=>a+b,0)
+ const nBolsa=state.qty.reduce((a,b)=>a+b,0)
+ $('count').textContent=nBolsa
  try{localStorage.webon1=JSON.stringify(state)}catch{}
 }
 function show(html){
@@ -31,7 +32,7 @@ function show(html){
 }
 modal.addEventListener('click',e=>{if(e.target!==modal)return;const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close()})
 function rows(ids){
- return ids.map(i=>`<button class="line" onclick="detail(${i})"><img src="${art(i)}" alt="" loading="lazy" decoding="async"><span>${products[i].name}</span>S/ ${products[i].price}</button>`).join('')||'<p>Sin resultados. Prueba con “luz” o “cables”.</p>'
+ return ids.map(i=>`<button class="line" onclick="detail(${i})"><img src="${art(i)}" ${dims(i)} alt="" loading="lazy" decoding="async"><span>${products[i].name}</span>S/ ${products[i].price}</button>`).join('')||'<p>Sin resultados. Prueba con “luz” o “cables”.</p>'
 }
 function searchPanel(){
  show('<h2>Buscar</h2><input type="search" id="query" aria-label="Buscar productos" placeholder="Producto o necesidad"><div id="matches" style="display:grid"></div>')
@@ -106,6 +107,7 @@ const headlines=['Luz para tu <i>escritorio.</i>','Carga a tu <i>altura.</i>','T
 const descriptions=['Ilumina el teclado desde el borde de tu monitor y libera espacio en la mesa.','Apoya el celular, ajusta el ángulo y cárgalo mientras trabajas.','Imprime una nota o un dibujo desde tu celular con papel térmico, sin tinta.','Una barra que se enciende al detectar movimiento. Para ese pasillo que cruzas a oscuras.','Sujeta las puntas con imanes y tenlas a mano cuando vuelvas al escritorio.']
 const money=n=>'S/ '+n.toFixed(2).replace(/\.00$/,'')
 const art=i=>i+'.webp'
+const dims=i=>i===1?'width="1800" height="1013"':'width="627" height="627"'
 const stage=$('stage')
 let playing=false
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -163,13 +165,13 @@ function mode(n,go=true){
   b.classList.toggle('active',selected)
   b.setAttribute('aria-pressed',selected)
  })
- $('thumbs').innerHTML=groups[n].map((i,k)=>`<button aria-label="${products[i].name}" onclick="selectSlide(${k})"><img alt="" src="${art(i)}"></button>`).join('')
+ $('thumbs').innerHTML=groups[n].map((i,k)=>`<button aria-label="${products[i].name}" onclick="selectSlide(${k})"><img alt="" src="${art(i)}" ${dims(i)}></button>`).join('')
  buildOrbit()
  featureProduct(0)
  catalog(n)
  if($('duos'))$('duos').innerHTML=[[3,4,'Orden y luz'],[1,0,'Escritorio equipado']].map(([a,b,name])=>{
   const sum=products[a].price+products[b].price
-  return `<div class="pack"><div class="pair">${[a,b].map(i=>`<button onclick="detail(${i})" aria-label="${products[i].name}"><img alt="" src="${art(i)}" loading="lazy" decoding="async"></button>`).join('')}</div><div><h3>${name}</h3><p>${products[a].name} + ${products[b].name}</p><del>${money(sum)}</del> · Ahorras ${money(sum/10)}<br><button class="primary" onclick="combo(${a},${b})">Agregar combo · ${money(sum*.9)}</button></div></div>`
+  return `<div class="pack"><div class="pair">${[a,b].map(i=>`<button onclick="detail(${i})" aria-label="${products[i].name}"><img alt="" src="${art(i)}" ${dims(i)} loading="lazy" decoding="async"></button>`).join('')}</div><div><h3>${name}</h3><p>${products[a].name} + ${products[b].name}</p><del>${money(sum)}</del> · Ahorras ${money(sum/10)}<br><button class="primary" onclick="combo(${a},${b})">Agregar combo · ${money(sum*.9)}</button></div></div>`
  }).join('')
  if(go)window.scrollTo({top:$('trail').offsetTop-58,behavior:'instant'})
 }
@@ -177,7 +179,7 @@ function combo(a,b){state.qty[a]++;change(b,1)}
 function catalog(n){
  $('title').textContent='Catálogo'
  $('filters').innerHTML=['Innovación','Virales','Todos'].map((name,i)=>`<button class="outline ${i===n?'active':''}" onclick="catalog(${i})">${name}</button>`).reverse().join('')
- $('cards').innerHTML=groups[n].map(i=>`<div><button class="card" onclick="detail(${i})"><img src="${art(i)}" alt="" loading="lazy" decoding="async"><b>${products[i].name}</b></button><button class="outline" onclick="change(${i},1)">Agregar · S/ ${products[i].price}</button></div>`).join('')
+ $('cards').innerHTML=groups[n].map(i=>`<div><button class="card" onclick="detail(${i})"><img src="${art(i)}" ${dims(i)} alt="" loading="lazy" decoding="async"><b>${products[i].name}</b></button><button class="outline" onclick="change(${i},1)">Agregar · S/ ${products[i].price}</button></div>`).join('')
 }
 function featureProduct(k){
  current=groups[group][k]
@@ -207,7 +209,7 @@ document.addEventListener('keydown',e=>{
 const orbit=$('orbit')
 let dragStart=null,dragDistance=0
 function buildOrbit(){
- orbit.innerHTML=groups[group].map((i,j)=>`<button aria-label="${products[i].name}" onclick="openSlide(${j},event)"><img draggable="false" alt="" src="${art(i)}"></button>`).join('')
+ orbit.innerHTML=groups[group].map((i,j)=>`<button aria-label="${products[i].name}" onclick="openSlide(${j},event)"><img draggable="false" alt="" src="${art(i)}" ${dims(i)}></button>`).join('')
 }
 function openSlide(index,event){
  if(event.detail&&Math.abs(dragDistance)>12)return
