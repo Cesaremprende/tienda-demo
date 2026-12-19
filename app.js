@@ -4,7 +4,9 @@ const $=id=>document.getElementById(id)
 const modal=document.querySelector('dialog')
 const products=PRODUCTS
 const groups=[[1,0,2],[3,4],[3,4,1,2,0]]
+products.forEach((p,i)=>{if(i>=5){groups[p.section==='Virales'?1:0].push(i);groups[2].push(i)}})
 const needs=['Iluminar el teclado','Cargar el celular','Imprimir apuntes','Iluminar un pasillo','Ordenar los cables']
+const need=i=>products[i].need||needs[i]||products[i].name
 const checks=['¿Tu monitor es plano y tienes un puerto USB libre? (medidas por confirmar)','¿Tu celular admite carga inalámbrica? (compatibilidad por confirmar)','¿Puedes usar Bluetooth en tu celular? (papel y app por confirmar)','¿Tienes una superficie limpia donde fijarla? (fijación por confirmar)','¿Tus cables son delgados y tienes una superficie lisa? (grosor por confirmar)']
 let current,group,zone='',payment='',accepted=false
 const PAGO_DEFECTO='A coordinar por WhatsApp'
@@ -37,7 +39,7 @@ function rows(ids){
 function searchPanel(){
  show('<h2>Buscar</h2><input type="search" id="query" aria-label="Buscar productos" placeholder="Producto o necesidad"><div id="matches" style="display:grid"></div>')
  const normalize=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
- $('query').oninput=()=>{$('matches').innerHTML=rows(products.map((p,i)=>i).filter(i=>normalize(products[i].name+' '+needs[i]).includes(normalize($('query').value.trim()))))}
+ $('query').oninput=()=>{$('matches').innerHTML=rows(products.map((p,i)=>i).filter(i=>normalize(products[i].name+' '+need(i)).includes(normalize($('query').value.trim()))))}
  $('query').oninput()
  $('query').focus()
 }
@@ -45,18 +47,18 @@ function saved(){
  show('<h2>Guardados</h2>'+(state.stars.length?rows(state.stars):'<p>Guarda una pieza desde su ficha para volver a verla aquí.</p><button class="primary" onclick="guide()">Encontrar una pieza</button>'))
 }
 function guide(){
- show('<small>Guía</small><h2>¿Qué quieres resolver?</h2>'+needs.map((label,i)=>`<button class="line" onclick="detail(${i})">${label}</button>`).join(''))
+ show('<small>Guía</small><h2>¿Qué quieres resolver?</h2>'+products.map((p,i)=>`<button class="line" onclick="detail(${i})">${need(i)}</button>`).join(''))
 }
 function detail(i){
  const p=products[i]
  track('view_item',{item:p.id})
  show(`<small>${p.section} · Ficha de muestra</small><h2>${p.name}</h2>${exploded(i)}
- <p class="note">Imagen referencial generada con IA. Te mostramos fotos del producto real antes de que compres.</p>
+ <p class="note">${p.note||'Imagen referencial generada con IA. Te mostramos fotos del producto real antes de que compres.'}</p>
  <p>${p.use}</p><div class="actions"><button class="primary" onclick="change(${i},1)">Agregar · S/ ${p.price}</button><button class="outline" id="save"></button></div>
- <h3>¿Te sirve?</h3><p>${checks[i]}</p><div class="actions"><button class="outline" onclick="answer(true)">Sí</button><button class="outline" onclick="answer(false)">No o tengo dudas</button></div>
+ <h3>¿Te sirve?</h3><p>${checks[i]||'¿Esto resuelve lo que buscas? Revisa abajo qué confirmar y sus límites.'}</p><div class="actions"><button class="outline" onclick="answer(true)">Sí</button><button class="outline" onclick="answer(false)">No o tengo dudas</button></div>
  <p id="result" aria-live="polite"></p><h3>Qué revisar</h3><p>${p.toCheck}</p><h3>Sus límites</h3><p>${p.notDoes}</p><h3>Preguntas frecuentes</h3>${FAQ.map(([q,r])=>`<details><summary>${q}</summary><p>${r}</p></details>`).join('')}<div class="actions"><button class="outline" onclick="shareLink(${i})">Copiar enlace de esta ficha</button><button class="outline" onclick="guide()">Ver otras necesidades</button></div>`)
  modal.classList.add("studio")
- inspectPart(i,0)
+ if(layers[i])inspectPart(i,0)
  const mark=()=>$('save').textContent=state.stars.includes(i)?'Quitar de guardados':'Guardar'
  mark()
  $('save').onclick=()=>{state.stars=state.stars.includes(i)?state.stars.filter(j=>j!==i):[...state.stars,i];sync();mark()}
@@ -106,8 +108,8 @@ sync()
 const headlines=['Luz para tu <i>escritorio.</i>','Carga a tu <i>altura.</i>','Tus ideas en <i>papel.</i>','Luz a tu <i>paso.</i>','Cada cable en <i>su lugar.</i>']
 const descriptions=['Ilumina el teclado desde el borde de tu monitor y libera espacio en la mesa.','Apoya el celular, ajusta el ángulo y cárgalo mientras trabajas.','Imprime una nota o un dibujo desde tu celular con papel térmico, sin tinta.','Una barra que se enciende al detectar movimiento. Para ese pasillo que cruzas a oscuras.','Sujeta las puntas con imanes y tenlas a mano cuando vuelvas al escritorio.']
 const money=n=>'S/ '+n.toFixed(2).replace(/\.00$/,'')
-const art=i=>i+'.webp'
-const dims=i=>i===1?'width="1800" height="1013"':'width="627" height="627"'
+const art=i=>products[i].image||i+'.webp'
+const dims=i=>{const s=products[i].img||(i===1?[1800,1013]:[627,627]);return 'width="'+s[0]+'" height="'+s[1]+'"'}
 const stage=$('stage')
 let playing=false
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -188,9 +190,9 @@ function featureProduct(k){
  positionOrbit(k)
  moveWalker(groups[group].length>1?k/(groups[group].length-1):0)
 
- $('headline').innerHTML=headlines[current]
+ if(headlines[current]!==undefined)$('headline').innerHTML=headlines[current];else $('headline').textContent=p.name
  $('label').textContent=p.section+' / '+p.name
- $('intro').textContent=descriptions[current]
+ $('intro').textContent=descriptions[current]||p.use
  $('buy').textContent='Agregar a la bolsa · S/ '+p.price
  $('position').textContent='0'+(k+1)+' / 0'+groups[group].length
  Array.from($('thumbs').children).forEach((b,j)=>b.setAttribute('aria-pressed',j===k))

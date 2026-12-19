@@ -230,3 +230,5 @@ mark{background:#ffd54a;color:#111;padding:0 4px;border-radius:4px}
 .consent{display:flex;gap:10px;align-items:flex-start;margin:14px 0;font-size:14px;line-height:1.4}.consent input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--accent)}.consent a{text-decoration:underline}
 
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+.plain{margin:0 0 14px}.plain img{width:100%;height:auto;display:block;border-radius:18px}

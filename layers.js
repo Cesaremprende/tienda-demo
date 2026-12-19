@@ -26,6 +26,7 @@ const layers=[
  ]
 ]
 function exploded(i){
+ if(!layers[i])return `<figure class="plain"><img alt="${products[i].name}" src="${art(i)}" ${dims(i)} decoding="async"></figure>`
  return `<section class="explorer"><div class="model" id="model" style="--sheet:url(layers${i}.webp)">
  ${layers[i].map(([name],j)=>`<button aria-label="${name}" class="slice" style="--row:${j}" onclick="inspectPart(${i},${j})"><span>${j+1}</span></button>`).join('')}
  <img class="whole" alt="${products[i].name}" src="${art(i)}" ${dims(i)} decoding="async"></div>
